@@ -1,7 +1,7 @@
 # Registro de Auditoría y Uso de Inteligencia Artificial (`AI_USAGE.md`)
 
 **Proyecto:** CampusTech Hub — Plataforma de Gestión de Talleres y Mentorías Técnicas  
-**Stack:** Java 21, Spring Boot, PostgreSQL, Spring Security + JWT (`iam-starter-kit`), Swagger OpenAPI, HTML5/CSS3/Vanilla JS  
+**Stack:** Java 21, Spring Boot (Gradle), PostgreSQL, Spring Security + JWT (`iam-starter-kit`), Swagger OpenAPI, HTML5/CSS3/Vanilla JS  
 **Metodología:** Flujo Git colaborativo (`main` <- `develop` <- ramas individuales)  
 
 **Equipo:**
@@ -12,7 +12,7 @@
 
 ## 1. Lineamientos de Uso Responsable de IA
 1. Todo código, configuración o documentación generada o asistida con IA es revisada, adaptada y validada manualmente antes de integrarse a `develop` mediante Pull Request.
-2. Las reglas de negocio (cero registro público, control de acceso por roles `ADMIN`/`USER`, integridad transaccional `@Transactional` en cupos y manejo centralizado de errores HTTP) se verifican mediante compilación, pruebas en Swagger UI y pruebas funcionales en el navegador.
+2. Las reglas de negocio (cero registro público, control de acceso por roles `ADMIN`/`USER`, integridad transaccional `@Transactional` en cupos y manejo centralizado de errores HTTP) se verifican mediante compilación con Gradle, pruebas en Swagger UI y pruebas funcionales en el navegador.
 3. No se incluyen credenciales reales ni secretos en prompts, commits o archivos de configuración versionados.
 
 ---
@@ -21,12 +21,12 @@
 
 | # | Fecha | Fase | Colaborador | Modelo / Herramienta | Módulo / Archivos Intervenidos | Validación Técnica Aplicada |
 |---|-------|------|-------------|----------------------|--------------------------------|-----------------------------|
-| 1 | 2026-12-02 | Fase 0 - Planeación y Bootstrap | Equipo (Jesus Sanchez & Juan Montoya) | Gemini 4 Hydrogen (Antigravity) | `.gitignore`, `README.md`, `AI_USAGE.md`, carpetas base `/backend`, `/frontend`, `/database`, ramas `main`, `develop`, `dev/jesus-sanchez` | Verificación de estructura de ramas en Git/GitHub y alineación con requerimientos técnicos |
-| 2 | Pendiente | Fase 1 - Backend Base (PostgreSQL + JPA) | Jesus Sanchez | [Registrar modelo] | `/backend/pom.xml`, `application*.properties`, `model/*`, `repository/*`, `DataInitializer.java` | Pendiente |
+| 1 | 2026-12-02 | Fase 0 - Planeación y Bootstrap | Equipo (Jesus Sanchez & Juan Montoya) | Gemini 4 Hydrogen (Antigravity) | `.gitignore`, `README.md`, `AI_USAGE.md`, carpetas base `/backend`, `/frontend`, `/database`, ramas `main`, `develop`, `dev/jesus-sanchez` | Verificación de estructura de ramas en Git/GitHub y ajuste de flujo a Gradle + PostgreSQL |
+| 2 | 2026-12-02 | Fase 1 - Backend Base (Gradle + PostgreSQL + JPA) | Jesus Sanchez | Gemini 4 Hydrogen (Antigravity) | `/backend/build.gradle`, `settings.gradle`, `gradlew`, `application*.properties`, `model/*`, `repository/*`, `PasswordEncoderConfig.java`, `DataInitializer.java` | Compilación verificada con `.\gradlew.bat compileJava` (`BUILD SUCCESSFUL`) bajo target Java 21 |
 | 3 | Pendiente | Fase 1 - Frontend Shell & BD PostgreSQL | Juan Montoya | [Registrar modelo] | `/database/schema.sql`, `/frontend/index.html`, `styles.css`, `js/api.js`, `js/auth.js` | Pendiente |
-| 4 | Pendiente | Fase 2 - Seguridad JWT (`iam-starter-kit`) | Jesus Sanchez | [Registrar modelo] | `security/*`, `SecurityConfig.java`, `AuthController.java`, `UserController.java` | Pendiente |
+| 4 | 2026-12-02 | Fase 2 - Seguridad JWT (`iam-starter-kit`) | Jesus Sanchez | Gemini 4 Hydrogen (Antigravity) | `security/*`, `SecurityConfig.java`, `BusinessRuleException.java`, `dto/*`, `AuthService.java`, `UserService.java`, `AuthController.java`, `UserController.java`, `src/test/*` | Compilación y pruebas unitarias ejecutadas con `.\gradlew.bat test` (4/4 tests aprobados: `JwtServiceTest`, `UserServiceTest`) |
 | 5 | Pendiente | Fase 2 - Excepciones y Swagger OpenAPI | Juan Montoya | [Registrar modelo] | `exception/*`, `GlobalExceptionHandler.java`, `OpenApiConfig.java` | Pendiente |
-| 6 | Pendiente | Fase 3 - Módulo Workshops | Jesus Sanchez | [Registrar modelo] | `WorkshopService.java`, `WorkshopController.java`, `dto/Workshop*` | Pendiente |
+| 6 | 2026-12-03 | Fase 3 - Módulo Workshops | Jesus Sanchez | Gemini 4 Hydrogen (Antigravity) | `ResourceNotFoundException.java`, `dto/Workshop*`, `WorkshopService.java`, `WorkshopController.java`, `WorkshopServiceTest.java` | Compilación y pruebas unitarias ejecutadas con `.\gradlew.bat test` (12/12 tests aprobados: `JwtServiceTest` [2], `UserServiceTest` [2], `WorkshopServiceTest` [8]) |
 | 7 | Pendiente | Fase 3 - Módulo Enrollments | Juan Montoya | [Registrar modelo] | `EnrollmentService.java`, `EnrollmentController.java`, `dto/Enrollment*` | Pendiente |
 | 8 | Pendiente | Fase 4 - Frontend Rol USER | Jesus Sanchez | [Registrar modelo] | `/frontend/js/workshops.js`, `/frontend/js/app.js` | Pendiente |
 | 9 | Pendiente | Fase 4 - Frontend Rol ADMIN | Juan Montoya | [Registrar modelo] | `/frontend/js/admin.js`, `/frontend/index.html` | Pendiente |
@@ -34,40 +34,78 @@
 
 ---
 
-## 3. Registro Detallado de Prompts por Fase
+## 3. Prompts Oficiales por Fase
 
 ### Fase 0 — Planificación, División de Trabajo y Bootstrap Git
 - **Responsable:** Jesus Sanchez & Juan Montoya
 - **Herramienta / Modelo:** Gemini 4 Hydrogen (Antigravity)
-- **Objetivo:** Definir fases de desarrollo desacopladas para 2 colaboradores, establecer estrategia de ramas sobre `develop` y dejar inicializada la estructura base del repositorio con PostgreSQL y referencia a `iam-starter-kit`.
-- **Validación aplicada:** Creación de commit inicial en `main`, publicación de `develop`, creación de rama `dev/jesus-sanchez` y verificación de carpetas `/backend`, `/frontend` y `/database`.
+- **Objetivo:** Definir fases de desarrollo desacopladas para 2 colaboradores, establecer estrategia de ramas sobre `develop` con commits ordenados en español y dejar inicializada la estructura base del repositorio para Gradle, PostgreSQL e `iam-starter-kit`.
+- **Validación aplicada:** Commit inicial en `main`, creación de `develop`, creación de `dev/jesus-sanchez` y actualización de documentación a Gradle.
 
 ---
 
-### Fase 1 — Cimientos Backend (PostgreSQL) y Frontend Shell / Esquema BD
-- **Jesus Sanchez (Backend JPA y Config PostgreSQL):**
-  > Prompt base planificado: Inicializar `/backend` con Maven, Java 21, Spring Boot, driver PostgreSQL, `application.properties` parametrizado con variables de entorno y `application-example.properties`. Definir entidades `User`, `Workshop`, `Enrollment`, enums (`Role`, `WorkshopStatus`), repositorios JPA y `DataInitializer` con inyección por constructor.
-- **Juan Montoya (Frontend Shell y Esquema PostgreSQL):**
-  > Prompt base planificado: Crear `/database/schema.sql` para PostgreSQL y maquetar `/frontend` (`index.html`, `styles.css`, `js/api.js` con cliente `fetch` centralizado y manejo de JWT/errores HTTP, `js/auth.js` con login y barra superior dinámica por rol).
+### Fase 1 — Cimientos Backend (Gradle + PostgreSQL + JPA) y Frontend Shell / BD
+
+#### Prompt Fase 1 — Jesus Sanchez (Backend Gradle + PostgreSQL + JPA)
+> Actúa como arquitecto Java 21 / Spring Boot. En la carpeta `/backend` del repositorio CampusTech-Hub, inicializa un proyecto Gradle (Groovy DSL: `build.gradle` y `settings.gradle` + Gradle Wrapper `gradlew`) con Spring Boot y Java 21.
+> Dependencias obligatorias en `build.gradle`: `spring-boot-starter-web` / `spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`, `spring-boot-starter-security`, `spring-boot-starter-validation`, `org.postgresql:postgresql` (runtimeOnly), `io.jsonwebtoken:jjwt-api`, `jjwt-impl`, `jjwt-jackson` (0.12.x), `org.springdoc:springdoc-openapi-starter-webmvc-ui` y dependencias de test.
+> Crea la estructura de paquetes: `config`, `controller`, `dto`, `exception`, `model`, `repository`, `security`, `service`.
+> 1. Configura `src/main/resources/application.properties` para PostgreSQL usando variables de entorno (`DB_URL`, `DB_USER`, `DB_PASS`, `JWT_SECRET`, `JWT_EXPIRATION`) y crea `src/main/resources/application-example.properties` con la plantilla PostgreSQL (`jdbc:postgresql://localhost:5432/campustech_hub`).
+> 2. En `model`, implementa entidades JPA con `@GeneratedValue(strategy = GenerationType.IDENTITY)` y restricciones (`nullable = false`, `unique = true`, `length`): `User`, `Workshop` y `Enrollment` (restricción única compuesta `user_id` + `workshop_id`).
+> 3. En `repository`, crea interfaces `JpaRepository` con consultas derivadas y `@Query` JPQL: `findByEmail`, `existsByEmail`, `findByStatus`, `findByCategoryIgnoreCase`, `findByStatusAndCategoryIgnoreCase`, `existsByUserIdAndWorkshopId`, `countByWorkshopId`, `findByUserId`, `findByWorkshopId`, `findByUserIdAndWorkshopId`.
+> 4. En `config`, crea `DataInitializer` (`CommandLineRunner`) usando inyección por constructor que verifique si existe un `ADMIN` por defecto y lo cree al iniciar usando `PasswordEncoder`.
+> No uses `@Autowired` en atributos; usa solo inyección por constructor. Verifica compilación con `./gradlew compileJava`.
+
+#### Prompt Fase 1 — Juan Montoya (Base PostgreSQL + Frontend Shell)
+> Actúa como desarrollador Frontend Vanilla (HTML5, CSS3, ES6+ sin frameworks) y diseñador de bases de datos PostgreSQL.
+> 1. En `/database/schema.sql`, crea el script DDL específico para PostgreSQL con tablas `users`, `workshops` y `enrollments`, usando `BIGINT GENERATED BY DEFAULT AS IDENTITY`, tipos `VARCHAR`, `TEXT`, `TIMESTAMP`, `INTEGER`, llaves foráneas con integridad referencial y restricción `UNIQUE (user_id, workshop_id)`.
+> 2. En `/frontend`, crea la estructura modular: `index.html`, `styles.css`, `js/api.js`, `js/auth.js`, `js/app.js`.
+> 3. En `js/api.js`, implementa un cliente `fetch` centralizado hacia `http://localhost:8080/api` enviando siempre `Content-Type: application/json` y `Authorization: Bearer <token>`, manejando `204 No Content`, limpiando sesión/alertando ante `401`/`403` y mostrando el campo `message` exacto ante `400`/`409`.
+> 4. En `index.html`, `styles.css` y `js/auth.js`, diseña una interfaz académica limpia con vista de Login (`POST /api/auth/login`), almacenamiento en `localStorage`, barra superior dinámica por rol y botón "Cerrar sesión".
+
+---
 
 ### Fase 2 — Seguridad JWT (`iam-starter-kit`), Excepciones Globales y Swagger
-- **Jesus Sanchez (Seguridad JWT y Registro Interno):**
-  > Prompt base planificado: Adaptar `iam-starter-kit` en `security` y `SecurityConfig` con política Stateless, CORS (`http://localhost:5500`, `http://127.0.0.1:5500`, `http://localhost:3000`), `BCryptPasswordEncoder`, `POST /api/auth/login` público y `POST /api/users` exclusivo para `ROLE_ADMIN`.
-- **Juan Montoya (Excepciones `@RestControllerAdvice` y OpenAPI):**
-  > Prompt base planificado: Implementar `GlobalExceptionHandler` con respuestas `{ timestamp, status, error, message, path }` para códigos `400`, `401`, `403`, `404`, `409`, `500`, y configurar `OpenApiConfig` con esquema Bearer JWT en `/swagger-ui.html`.
+
+#### Prompt Fase 2 — Jesus Sanchez (Seguridad JWT desde `iam-starter-kit`)
+> Sobre el código base en `develop` dentro de `/backend` (Gradle), implementa la seguridad Stateless con Spring Security + JWT adaptando la arquitectura del repositorio `iam-starter-kit` (https://github.com/CRISTIAN7712/iam-starter-kit) al dominio de CampusTech Hub.
+> 1. En `security`: `JwtService`, `JwtAuthenticationFilter` (`OncePerRequestFilter`) y `CustomUserDetailsService` con autoridades `ROLE_ADMIN` / `ROLE_USER`.
+> 2. En `config/SecurityConfig`: `@Bean BCryptPasswordEncoder`, `@Bean AuthenticationProvider`, `@Bean AuthenticationManager`, `@Bean CorsConfigurationSource` (`http://localhost:5500`, `http://127.0.0.1:5500`, `http://localhost:3000`) y `SecurityFilterChain` Stateless con acceso público únicamente a `POST /api/auth/login`, `/v3/api-docs/**`, `/swagger-ui/**` y `/swagger-ui.html`.
+> 3. En `dto`, crea `record` Java 21 con Bean Validation: `LoginRequest`, `LoginResponse`, `CreateUserRequest`, `UserResponse`.
+> 4. Implementa `AuthService` + `AuthController` (`POST /api/auth/login` -> `200 OK`) y `UserService` + `UserController` (`POST /api/users` -> `201 Created`, exclusivo para `ROLE_ADMIN`; cero registro público).
+
+#### Prompt Fase 2 — Juan Montoya (Excepciones `@RestControllerAdvice` y Swagger OpenAPI)
+> Sobre el código base en `develop` dentro de `/backend` (Gradle), implementa el manejo global de excepciones y la documentación Swagger OpenAPI.
+> 1. En `exception`, crea `ResourceNotFoundException` (`404`), `BusinessRuleException` / `WorkshopFullException` / `DuplicateEnrollmentException` (`409`), `ApiErrorResponse` (`record` con `timestamp`, `status`, `error`, `message`, `path`) y `GlobalExceptionHandler` (`@RestControllerAdvice`) manejando `400`, `401`, `403`, `404`, `409` y `500` sin filtrar stack traces.
+> 2. En `config/OpenApiConfig`, declara el `@Bean OpenAPI` con esquema de seguridad Bearer JWT para probar endpoints desde `/swagger-ui.html`.
+> 3. Documenta `AuthController` y `UserController` con `@Tag`, `@Operation` y `@ApiResponses`.
+
+---
 
 ### Fase 3 — Lógica de Negocio (`Workshops` y `Enrollments`)
-- **Jesus Sanchez (Módulo Workshops):**
-  > Prompt base planificado: Implementar DTOs `record`, `WorkshopService` y `WorkshopController` (`POST`, `GET` con filtros por `status`/`category`, `GET /{id}`, `PUT /{id}`, `PATCH /{id}/status`) con cálculo en tiempo real de cupos disponibles.
-- **Juan Montoya (Módulo Enrollments):**
-  > Prompt base planificado: Implementar DTOs `record`, `EnrollmentService` (`@Transactional`) y `EnrollmentController` (`POST /enroll`, `GET /my`, `DELETE /enroll`, `GET /enrollments`) validando estado `PROGRAMADO`, cupos disponibles y no duplicidad.
+
+#### Prompt Fase 3 — Jesus Sanchez (Módulo Workshops)
+> En `/backend` (Gradle), implementa el módulo completo de Talleres (`Workshop`) usando Java 21 `record` DTOs, inyección por constructor y documentación Swagger (`@Tag`, `@Operation`, `@ApiResponses`): `WorkshopRequest`, `WorkshopStatusRequest`, `WorkshopResponse`, `WorkshopService` (estado inicial `PROGRAMADO`, filtros por `status` y/o `category`, cálculo de `occupiedSpots` y `availableSpots` en tiempo real, `@Transactional`) y `WorkshopController` (`/api/workshops`: `POST`, `GET`, `GET /{id}`, `PUT /{id}`, `PATCH /{id}/status`).
+
+#### Prompt Fase 3 — Juan Montoya (Módulo Enrollments)
+> En `/backend` (Gradle), implementa el módulo completo de Inscripciones y Cupos (`Enrollment`) usando Java 21 `record` DTOs, inyección por constructor y documentación Swagger: `EnrollmentResponse`, `WorkshopAttendeeResponse`, `EnrollmentService` (`@Transactional` validando existencia, estado `PROGRAMADO`, cupo disponible y no duplicidad; cancelación solo si `PROGRAMADO`) y `EnrollmentController` (`POST /api/workshops/{workshopId}/enroll`, `GET /api/enrollments/my`, `DELETE /api/workshops/{workshopId}/enroll`, `GET /api/workshops/{workshopId}/enrollments`).
+
+---
 
 ### Fase 4 — Integración Frontend Completa por Roles
-- **Jesus Sanchez (Frontend USER):**
-  > Prompt base planificado: Implementar `js/workshops.js` con catálogo filtrado, visualización de cupos en tiempo real, inscripción y cancelación en "Mis Inscripciones".
-- **Juan Montoya (Frontend ADMIN):**
-  > Prompt base planificado: Implementar `js/admin.js` con formularios de creación/edición de talleres, cambio de estado, modal de asistentes inscritos y módulo de Gestión de Usuarios (`POST /api/users`).
 
-### Fase 5 — Pruebas Integrales, Documentación Final y Release
-- **Equipo completo:**
-  > Pruebas end-to-end en Swagger UI y navegador, validación de esquema PostgreSQL, actualización final de `README.md` y consolidación de este `AI_USAGE.md` previo al Pull Request `develop` -> `main`.
+#### Prompt Fase 4 — Jesus Sanchez (Frontend Rol USER)
+> En `/frontend`, implementa `js/workshops.js` (conectado en `index.html`, `js/app.js` y `styles.css`) para el rol `USER`: catálogo con filtros por estado y categoría, visualización en tiempo real de cupos, botón "Inscribirme" habilitado solo si `PROGRAMADO` y hay cupos disponibles sin estar inscrito, y sección "Mis Inscripciones" con cancelación cuando el taller siga `PROGRAMADO`.
+
+#### Prompt Fase 4 — Juan Montoya (Frontend Rol ADMIN)
+> En `/frontend`, implementa `js/admin.js` (conectado en `index.html`, `js/app.js` y `styles.css`) para el rol `ADMIN`: formularios de creación/edición de talleres (`POST` / `PUT`), cambio de estado (`PATCH`), modal/vista de asistentes inscritos (`GET /api/workshops/{workshopId}/enrollments`) y módulo exclusivo "Gestión de Usuarios" (`POST /api/users`).
+
+---
+
+### Fase 5 — QA, Documentación Final y Release
+
+#### Prompt Fase 5 — Jesus Sanchez (`README.md` y `/database`)
+> Valida el proyecto integrado con `./gradlew clean build` y PostgreSQL, verifica la correspondencia de `/database/schema.sql` y actualiza `/README.md` con guía completa de ejecución, credenciales iniciales, Swagger UI, endpoints e integrantes con sus ramas.
+
+#### Prompt Fase 5 — Juan Montoya (Pruebas E2E y `AI_USAGE.md`)
+> Ejecuta pruebas integrales (códigos `200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, CORS y roles) y consolida `/AI_USAGE.md` con el registro cronológico final y validaciones aplicadas antes del PR `develop` -> `main`.
