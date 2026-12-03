@@ -1,11 +1,11 @@
-# Maven & Java
-target/
-!.mvn/wrapper/maven-wrapper.jar
+# Gradle & Java
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
 *.class
 *.jar
 *.war
 *.ear
-*.nar
 hs_err_pid*
 
 # Spring Boot & Env
