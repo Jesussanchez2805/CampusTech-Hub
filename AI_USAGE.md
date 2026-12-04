@@ -30,7 +30,7 @@
 | 7 | 2026-12-03 | Fase 3 - Módulo Enrollments | Juan Montoya | Integrado desde rama `dev/juan-montoya` | `EnrollmentResponse.java`, `WorkshopAttendeeResponse.java`, `EnrollmentService.java`, `EnrollmentController.java`, `EnrollmentServiceTest.java` | Validado con `.\gradlew.bat test` (`EnrollmentServiceTest`: 10/10 aprobados, bloqueo pesimista de cupos) |
 | 8 | 2026-12-03 | Fase 4 - Frontend Rol USER e Integración | Jesus Sanchez | Gemini 4 Hydrogen (Antigravity) | `/frontend/js/workshops.js`, `/frontend/index.html`, `/frontend/styles.css`, `AuthController.java`, `UserController.java` | `node --check` sobre los 5 scripts JS + `.\gradlew.bat test` (28/28 tests aprobados) |
 | 9 | 2026-12-03 | Fase 4 - Frontend Rol ADMIN | Juan Montoya | Integrado desde rama `dev/juan-montoya` | `/frontend/js/admin.js`, `/frontend/index.html`, `/frontend/js/app.js` | `node --check` y verificación de compatibilidad con DTOs `WorkshopResponse` y `WorkshopAttendeeResponse` |
-| 10 | Pendiente | Fase 5 - QA, Documentación y Release | Equipo | [Registrar modelo] | `README.md`, `AI_USAGE.md`, `/database/*`, PR `develop` -> `main` | Pendiente |
+| 10 | 2026-12-03 | Fase 5 - QA, Documentación y Release | Equipo (Jesus Sanchez & Juan Montoya) | Gemini 4 Hydrogen (Antigravity) | `database/schema.sql`, `SecurityAccessTest.java`, `README.md`, `AI_USAGE.md`, PR `develop` -> `main` | `.\gradlew.bat clean build` (`BUILD SUCCESSFUL`, 32/32 tests aprobados), `node --check` en 5 scripts JS, alineación DDL PostgreSQL y PRs integrados |
 
 ---
 
@@ -109,3 +109,19 @@
 
 #### Prompt Fase 5 — Juan Montoya (Pruebas E2E y `AI_USAGE.md`)
 > Ejecuta pruebas integrales (códigos `200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, CORS y roles) y consolida `/AI_USAGE.md` con el registro cronológico final y validaciones aplicadas antes del PR `develop` -> `main`.
+
+---
+
+## 4. Resumen de Validaciones Técnicas Ejecutadas
+
+1. **Compilación y Empaquetado Backend:** `.\gradlew.bat clean build` ejecutado en `/backend` -> `BUILD SUCCESSFUL` (`bootJar` y `test` completados).
+2. **Suite Automatizada (`32/32` pruebas aprobadas, `0` omitidas):**
+   - `GlobalExceptionHandlerTest` (`6/6`): respuestas JSON `{ timestamp, status, error, message, path }` para `400`, `401`, `403`, `404`, `409` y `500` sin stack trace.
+   - `JwtServiceTest` (`2/2`): generación y validación/expiración de tokens JWT HMAC-SHA256.
+   - `SecurityAccessTest` (`4/4` con `@WebMvcTest` y `MockMvc`): aislamiento de rutas por roles `ADMIN`/`USER` (`401` sin token, `403` por rol insuficiente).
+   - `UserServiceTest` (`2/2`): registro interno con `BCryptPasswordEncoder` y rechazo por correo duplicado (`409`).
+   - `WorkshopServiceTest` (`8/8`): creación en `PROGRAMADO`, filtros `status`/`category`, cálculo de cupos en tiempo real y validación de capacidad mínima.
+   - `EnrollmentServiceTest` (`10/10`): bloqueo pesimista `PESSIMISTIC_WRITE`, validación de cupo/duplicidad/estado y cancelación transaccional.
+3. **Validación Frontend (`/frontend`):** `node --check` aprobado en `api.js`, `auth.js`, `workshops.js`, `admin.js` y `app.js`.
+4. **Esquema PostgreSQL (`/database/schema.sql`):** columnas (`users.name VARCHAR(120)`, `workshops.mentor_name VARCHAR(120)`, `workshops.category VARCHAR(80)`, `workshops.created_at`) alineadas con las entidades JPA.
+5. **Trazabilidad GitHub:** ramas `main`, `develop`, `dev/jesus-sanchez` y `dev/juan-montoya` activas y visibles en el repositorio remoto tras los Pull Requests.
