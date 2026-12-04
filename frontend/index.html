@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusTech Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="alert-box" class="alert-box" role="alert" aria-live="polite"></div>
+
+  <!-- LOGIN -->
+  <main id="login-view" class="login-view">
+    <form id="login-form" class="card login-card">
+      <h1>CampusTech Hub</h1>
+      <p class="muted">Talleres y mentorías académicas</p>
+      <label>Correo
+        <input type="email" id="login-email" required autocomplete="username">
+      </label>
+      <label>Contraseña
+        <input type="password" id="login-password" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn primary">Iniciar sesión</button>
+    </form>
+  </main>
+
+  <!-- APP -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <strong>CampusTech Hub</strong>
+      <nav id="nav" class="nav"></nav>
+      <div class="user-box">
+        <span id="user-info"></span>
+        <button id="logout-btn" class="btn">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="section-catalog" data-section="catalog" class="hidden">
+        <h2>Catálogo de talleres</h2>
+        <div id="catalog-root"></div>
+      </section>
+
+      <section id="section-my-enrollments" data-section="my-enrollments" class="hidden">
+        <h2>Mis inscripciones</h2>
+        <div id="my-enrollments-root"></div>
+      </section>
+
+      <section id="section-admin-workshops" data-section="admin-workshops" class="hidden">
+        <h2>Gestión de talleres</h2>
+        <form id="workshop-form" class="card grid-form">
+          <h3 id="workshop-form-title">Nuevo taller</h3>
+          <input type="hidden" id="w-id">
+          <label>Título <input id="w-title" required maxlength="150"></label>
+          <label>Mentor <input id="w-mentor" required maxlength="100"></label>
+          <label>Categoría <input id="w-category" required maxlength="60"></label>
+          <label>Fecha y hora <input type="datetime-local" id="w-datetime" required></label>
+          <label>Cupo máximo <input type="number" id="w-capacity" min="1" required></label>
+          <label class="full">Descripción <textarea id="w-description" rows="3" required></textarea></label>
+          <div class="full actions">
+            <button type="submit" class="btn primary" id="w-submit">Crear taller</button>
+            <button type="button" class="btn hidden" id="w-cancel">Cancelar edición</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Título</th><th>Mentor</th><th>Fecha</th><th>Cupos</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="admin-workshops-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="section-admin-users" data-section="admin-users" class="hidden">
+        <h2>Gestión de usuarios</h2>
+        <form id="user-form" class="card grid-form">
+          <h3>Registrar usuario</h3>
+          <label>Nombre <input id="u-name" required maxlength="100"></label>
+          <label>Correo <input type="email" id="u-email" required></label>
+          <label>Contraseña <input type="password" id="u-password" required minlength="8"></label>
+          <label>Rol
+            <select id="u-role"><option value="USER">USER</option><option value="ADMIN">ADMIN</option></select>
+          </label>
+          <div class="full actions"><button type="submit" class="btn primary">Registrar</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL INSCRITOS -->
+  <div id="attendees-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h3 id="attendees-title">Inscritos</h3>
+        <button class="btn" id="attendees-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="attendees-body"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/workshops.js"></script><!-- Jesus Sanchez (rol USER) -->
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
