@@ -30,7 +30,7 @@
 | 7 | 2026-12-03 | Fase 3 - Módulo Enrollments | Juan Montoya | Integrado desde rama `dev/juan-montoya` | `EnrollmentResponse.java`, `WorkshopAttendeeResponse.java`, `EnrollmentService.java`, `EnrollmentController.java`, `EnrollmentServiceTest.java` | Validado con `.\gradlew.bat test` (`EnrollmentServiceTest`: 10/10 aprobados, bloqueo pesimista de cupos) |
 | 8 | 2026-12-03 | Fase 4 - Frontend Rol USER e Integración | Jesus Sanchez | Gemini 4 Hydrogen (Antigravity) | `/frontend/js/workshops.js`, `/frontend/index.html`, `/frontend/styles.css`, `AuthController.java`, `UserController.java` | `node --check` sobre los 5 scripts JS + `.\gradlew.bat test` (28/28 tests aprobados) |
 | 9 | 2026-12-03 | Fase 4 - Frontend Rol ADMIN | Juan Montoya | Integrado desde rama `dev/juan-montoya` | `/frontend/js/admin.js`, `/frontend/index.html`, `/frontend/js/app.js` | `node --check` y verificación de compatibilidad con DTOs `WorkshopResponse` y `WorkshopAttendeeResponse` |
-| 10 | 2026-12-03 | Fase 5 - QA, Documentación y Release | Equipo (Jesus Sanchez & Juan Montoya) | Gemini 4 Hydrogen (Antigravity) | `database/schema.sql`, `SecurityAccessTest.java`, `README.md`, `AI_USAGE.md`, PR `develop` -> `main` | `.\gradlew.bat clean build` (`BUILD SUCCESSFUL`, 32/32 tests aprobados), `node --check` en 5 scripts JS, alineación DDL PostgreSQL y PRs integrados |
+| 10 | 2026-12-04 | Fase 5 - QA, Documentación y Release | Equipo (Jesus Sanchez & Juan Montoya) | Gemini 4 Hydrogen (Antigravity) | `database/schema.sql`, `SecurityAccessTest.java`, `GlobalExceptionHandler.java`, `EnrollmentController.java`, `README.md`, `AI_USAGE.md`, PRs -> `main` | `.\gradlew.bat clean build` (`BUILD SUCCESSFUL`, 33/33 tests aprobados), `node --check` en 5 scripts JS, manejo `400` en JSON/parámetros inválidos y descripción OpenAPI completa |
 
 ---
 
@@ -115,8 +115,8 @@
 ## 4. Resumen de Validaciones Técnicas Ejecutadas
 
 1. **Compilación y Empaquetado Backend:** `.\gradlew.bat clean build` ejecutado en `/backend` -> `BUILD SUCCESSFUL` (`bootJar` y `test` completados).
-2. **Suite Automatizada (`32/32` pruebas aprobadas, `0` omitidas):**
-   - `GlobalExceptionHandlerTest` (`6/6`): respuestas JSON `{ timestamp, status, error, message, path }` para `400`, `401`, `403`, `404`, `409` y `500` sin stack trace.
+2. **Suite Automatizada (`33/33` pruebas aprobadas, `0` omitidas):**
+   - `GlobalExceptionHandlerTest` (`7/7`): respuestas JSON `{ timestamp, status, error, message, path }` para `400` (campos y JSON/parámetros inválidos), `401`, `403`, `404`, `409` y `500` sin stack trace.
    - `JwtServiceTest` (`2/2`): generación y validación/expiración de tokens JWT HMAC-SHA256.
    - `SecurityAccessTest` (`4/4` con `@WebMvcTest` y `MockMvc`): aislamiento de rutas por roles `ADMIN`/`USER` (`401` sin token, `403` por rol insuficiente).
    - `UserServiceTest` (`2/2`): registro interno con `BCryptPasswordEncoder` y rechazo por correo duplicado (`409`).
