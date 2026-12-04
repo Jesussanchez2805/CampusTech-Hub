@@ -4,45 +4,135 @@ Plataforma web integral para la administración, publicación e inscripción de 
 
 ---
 
-## Arquitectura y Stack Tecnológico
+## 1. Arquitectura y Stack Tecnológico
 
-Aplicación **Full-Stack desacoplada** (API RESTful + Cliente Web Estático):
+Aplicación **Full-Stack desacoplada** compuesta por una API RESTful sin estado y un cliente web estático:
 
-- **Backend (`/backend`):** Java 21, Spring Boot (4.x), Gradle, Spring Web, Spring Data JPA, Spring Security + JWT (adaptando la arquitectura de [iam-starter-kit](https://github.com/CRISTIAN7712/iam-starter-kit)), Bean Validation, SpringDoc OpenAPI (Swagger UI).
-- **Base de Datos (`/database`):** PostgreSQL.
-- **Frontend (`/frontend`):** HTML5, CSS3 y JavaScript (Vanilla ES6+ con `fetch` API).
-- **Control de Versiones:** Git & GitHub bajo flujo `main` <- `develop` <- ramas individuales por desarrollador.
+- **Backend (`/backend`):** Java 21 (`--release 21`), Spring Boot 4.2.0, Gradle 9.9.2, Spring Web MVC, Spring Data JPA, Spring Security Stateless + JWT (`jjwt 0.12.6`, adaptando el enfoque de [iam-starter-kit](https://github.com/CRISTIAN7712/iam-starter-kit)), Bean Validation y SpringDoc OpenAPI (Swagger UI).
+- **Base de Datos (`/database`):** PostgreSQL 17.
+- **Frontend (`/frontend`):** HTML5, CSS3 y JavaScript ES6+ (Vanilla JS con `fetch` API).
+- **Control de Versiones:** Git & GitHub bajo flujo `main` <- `develop` <- ramas individuales (`dev/jesus-sanchez`, `dev/juan-montoya`).
 
 ---
 
-## Estructura del Repositorio
+## 2. Estructura del Repositorio
 
 ```text
 CampusTech-Hub/
-├── backend/       # API REST en Spring Boot con Gradle (Java 21)
-├── frontend/      # Cliente web estático (HTML5, CSS3, Vanilla JS)
-├── database/      # Script DDL PostgreSQL / diagrama entidad-relación
-├── README.md      # Documentación técnica del proyecto
-└── AI_USAGE.md    # Registro cronológico de auditoría y uso de IA
+├── backend/
+│   ├── build.gradle
+│   ├── settings.gradle
+│   ├── gradlew / gradlew.bat
+│   └── src/
+│       ├── main/java/com/campustech/hub/
+│       │   ├── config/        # DataInitializer, OpenApiConfig, PasswordEncoderConfig, SecurityConfig
+│       │   ├── controller/    # AuthController, UserController, WorkshopController, EnrollmentController
+│       │   ├── dto/           # Records de entrada/salida con Bean Validation
+│       │   ├── exception/     # Excepciones de negocio y GlobalExceptionHandler (@RestControllerAdvice)
+│       │   ├── model/         # Entidades JPA (User, Workshop, Enrollment) y enums
+│       │   ├── repository/    # Interfaces JpaRepository y consultas JPQL
+│       │   ├── security/      # JwtService, JwtAuthenticationFilter, CustomUserDetailsService
+│       │   └── service/       # AuthService, UserService, WorkshopService, EnrollmentService
+│       ├── main/resources/
+│       │   ├── application.properties
+│       │   └── application-example.properties
+│       └── test/              # Pruebas unitarias y WebMvc de seguridad
+├── frontend/
+│   ├── index.html
+│   ├── styles.css
+│   └── js/
+│       ├── api.js             # Cliente fetch centralizado y manejo de JWT/errores HTTP
+│       ├── auth.js            # Gestión de sesión en localStorage y navegación por rol
+│       ├── workshops.js       # Catálogo, filtros, detalle, inscripción y mis inscripciones (USER)
+│       ├── admin.js           # CRUD talleres, estado, inscritos y registro de usuarios (ADMIN)
+│       └── app.js             # Orquestador de vistas
+├── database/
+│   └── schema.sql             # Script DDL PostgreSQL alineado con JPA
+├── README.md
+└── AI_USAGE.md                # Bitácora de trazabilidad y auditoría de uso de IA
 ```
 
 ---
 
-## Equipo de Desarrollo y Ramas
+## 3. Guía de Ejecución Paso a Paso
 
-| Colaborador | Rol Principal | Rama Asignada |
-|-------------|---------------|---------------|
-| **Jesus Sanchez** | Backend Core (Gradle, JPA, Seguridad JWT/`iam-starter-kit`, Workshops) y Frontend USER | `dev/jesus-sanchez` |
-| **Juan Montoya** | Excepciones, Swagger OpenAPI, Enrollments, Frontend Shell/ADMIN y BD PostgreSQL | `dev/juan-montoya` |
+### 3.1. Base de Datos PostgreSQL
+1. Inicia el servicio de PostgreSQL y crea la base de datos:
+   ```sql
+   CREATE DATABASE campustech_hub;
+   ```
+2. *(Opcional)* Ejecuta [database/schema.sql](database/schema.sql) si deseas crear tablas e índices manualmente antes del primer arranque; Hibernate (`spring.jpa.hibernate.ddl-auto=update`) también gestiona el esquema al iniciar.
 
-> **Regla de flujo Git:** Nunca se trabaja directamente sobre `main`. Todo desarrollo ocurre en las ramas individuales a partir de `develop` y se integra mediante Pull Requests. Las ramas individuales permanecen visibles en el repositorio remoto como evidencia de trazabilidad.
+### 3.2. Variables de Entorno y Backend (`/backend`)
+Consulta la plantilla [backend/src/main/resources/application-example.properties](backend/src/main/resources/application-example.properties) y define las variables de entorno antes de ejecutar el servidor:
+
+**PowerShell (Windows):**
+```powershell
+$env:DB_URL="jdbc:postgresql://localhost:5432/campustech_hub"
+$env:DB_USER="postgres"
+$env:DB_PASS="TU_CLAVE_POSTGRES"
+$env:JWT_SECRET="CampusTechHubSecretKeyParaFirmarTokensJWT2026Seguro!"
+$env:JWT_EXPIRATION_MS="86400000"
+$env:APP_ADMIN_NAME="Administrador CampusTech"
+$env:APP_ADMIN_EMAIL="admin@campustech.edu"
+$env:APP_ADMIN_PASSWORD="AdminPassword2026!"
+$env:CORS_ALLOWED_ORIGINS="http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000"
+
+cd backend
+.\gradlew.bat bootRun
+```
+
+### 3.3. Acceso Inicial de Administrador (Sin Registro Público)
+No existe registro público en la plataforma. Al iniciar el backend por primera vez, `DataInitializer` crea automáticamente el usuario administrador inicial usando las variables configuradas:
+
+- **Correo:** `admin@campustech.edu` (valor por defecto de `APP_ADMIN_EMAIL`)
+- **Contraseña:** el valor definido en `APP_ADMIN_PASSWORD` (ejemplo: `AdminPassword2026!`)
+- **Rol:** `ADMIN`
+
+Con esta sesión podrás ingresar desde el panel web o Swagger UI y crear cuentas `USER` o `ADMIN` mediante `POST /api/users`.
+
+### 3.4. Frontend (`/frontend`)
+1. Abre la carpeta `/frontend` con **VS Code Live Server** (puerto `5500`: `http://127.0.0.1:5500` o `http://localhost:5500`), o sirve estáticos con Python:
+   ```powershell
+   cd frontend
+   python -m http.server 5500
+   ```
+2. Abre `http://127.0.0.1:5500` en el navegador e inicia sesión.
+
+### 3.5. Pruebas Automatizadas del Backend
+```powershell
+cd backend
+.\gradlew.bat clean build
+```
 
 ---
 
-## Guía de Ejecución (Se completará al finalizar el desarrollo)
+## 4. Documentación Interactiva (Swagger UI) y Endpoints
 
-1. **Base de datos PostgreSQL:** Crear la base de datos `campustech_hub` y configurar las variables de entorno usando `backend/src/main/resources/application-example.properties`.
-2. **Backend (Gradle):** Ejecutar desde `/backend` con `./gradlew bootRun` (Windows: `.\gradlew.bat bootRun`).
-3. **Swagger UI:** Disponible en `http://localhost:8080/swagger-ui.html`.
-4. **Frontend:** Servir `/frontend` mediante un servidor local (por ejemplo, Live Server en `http://127.0.0.1:5500` o `http://localhost:5500`).
-5. **Usuario ADMIN inicial:** Generado automáticamente al iniciar el servidor mediante `DataInitializer` (cero registro público).
+- **Swagger UI:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- **OpenAPI JSON:** `http://localhost:8080/v3/api-docs`
+- Para probar rutas protegidas en Swagger UI, ejecuta `POST /api/auth/login`, copia el `token` y haz clic en **Authorize** (`Bearer <token>`).
+
+| Método | Ruta | Rol Requerido | Descripción | Códigos HTTP |
+|---|---|---|---|---|
+| `POST` | `/api/auth/login` | Público | Autentica usuario y retorna JWT Bearer | `200`, `400`, `401` |
+| `POST` | `/api/users` | `ADMIN` | Registra internamente un usuario (`USER` o `ADMIN`) | `201`, `400`, `401`, `403`, `409` |
+| `GET` | `/api/users` | `ADMIN` | Lista los usuarios registrados | `200`, `401`, `403` |
+| `POST` | `/api/workshops` | `ADMIN` | Publica nuevo taller en estado `PROGRAMADO` | `201`, `400`, `401`, `403` |
+| `GET` | `/api/workshops` | `ADMIN`, `USER` | Lista talleres con filtros opcionales `status` y `category` | `200`, `400`, `401` |
+| `GET` | `/api/workshops/{id}` | `ADMIN`, `USER` | Detalle de taller y cupos disponibles en tiempo real | `200`, `401`, `404` |
+| `PUT` | `/api/workshops/{id}` | `ADMIN` | Actualiza datos y capacidad de un taller | `200`, `400`, `401`, `403`, `404`, `409` |
+| `PATCH` | `/api/workshops/{id}/status` | `ADMIN` | Cambia estado (`PROGRAMADO`, `EN_CURSO`, `FINALIZADO`, `CANCELADO`) | `200`, `400`, `401`, `403`, `404` |
+| `POST` | `/api/workshops/{workshopId}/enroll` | `USER` | Inscribe participante validando estado, cupo y no duplicidad | `201`, `401`, `403`, `404`, `409` |
+| `GET` | `/api/enrollments/my` | `USER` | Consulta historial de inscripciones del usuario | `200`, `401`, `403` |
+| `DELETE` | `/api/workshops/{workshopId}/enroll` | `USER` | Cancela inscripción si el taller sigue `PROGRAMADO` | `204`, `401`, `403`, `404`, `409` |
+| `GET` | `/api/workshops/{workshopId}/enrollments` | `ADMIN` | Lista los usuarios inscritos en un taller | `200`, `401`, `403`, `404` |
+
+---
+
+## 5. Equipo de Desarrollo y Ramas en GitHub
+
+| Integrante | Rama en GitHub | Responsabilidades Principales |
+|---|---|---|
+| **Jesus Sanchez** | `dev/jesus-sanchez` | Bootstrap Gradle/PostgreSQL, entidades JPA, repositorios, `DataInitializer`, seguridad JWT (`iam-starter-kit`), módulo `Workshops`, frontend rol `USER`, pruebas de seguridad y documentación |
+| **Juan Montoya** | `dev/juan-montoya` | Esquema PostgreSQL, frontend shell (`api.js`, `auth.js`, `app.js`, `styles.css`), `GlobalExceptionHandler`, `OpenApiConfig`, módulo transaccional `Enrollments`, frontend rol `ADMIN` y pruebas unitarias |
