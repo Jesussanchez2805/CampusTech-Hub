@@ -52,8 +52,8 @@
           <h3 id="workshop-form-title">Nuevo taller</h3>
           <input type="hidden" id="w-id">
           <label>Título <input id="w-title" required maxlength="150"></label>
-          <label>Mentor <input id="w-mentor" required maxlength="100"></label>
-          <label>Categoría <input id="w-category" required maxlength="60"></label>
+          <label>Mentor <input id="w-mentor" required maxlength="120"></label>
+          <label>Categoría <input id="w-category" required maxlength="80"></label>
           <label>Fecha y hora <input type="datetime-local" id="w-datetime" required></label>
           <label>Cupo máximo <input type="number" id="w-capacity" min="1" required></label>
           <label class="full">Descripción <textarea id="w-description" rows="3" required></textarea></label>
@@ -74,9 +74,9 @@
         <h2>Gestión de usuarios</h2>
         <form id="user-form" class="card grid-form">
           <h3>Registrar usuario</h3>
-          <label>Nombre <input id="u-name" required maxlength="100"></label>
-          <label>Correo <input type="email" id="u-email" required></label>
-          <label>Contraseña <input type="password" id="u-password" required minlength="8"></label>
+          <label>Nombre <input id="u-name" required minlength="2" maxlength="120"></label>
+          <label>Correo <input type="email" id="u-email" required maxlength="150"></label>
+          <label>Contraseña <input type="password" id="u-password" required minlength="6" maxlength="100"></label>
           <label>Rol
             <select id="u-role"><option value="USER">USER</option><option value="ADMIN">ADMIN</option></select>
           </label>
@@ -94,6 +94,17 @@
         <button class="btn" id="attendees-close" aria-label="Cerrar">✕</button>
       </div>
       <div id="attendees-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE DE TALLER -->
+  <div id="workshop-detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h3 id="workshop-detail-title">Detalle del taller</h3>
+        <button class="btn" id="workshop-detail-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="workshop-detail-body"></div>
     </div>
   </div>
 
