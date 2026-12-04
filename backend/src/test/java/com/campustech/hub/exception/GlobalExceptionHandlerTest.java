@@ -3,12 +3,15 @@ package com.campustech.hub.exception;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.mock.http.MockHttpInputMessage;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.List;
 
@@ -74,6 +77,19 @@ class GlobalExceptionHandlerTest {
                 handler.handleDenied(new AccessDeniedException("x"), request);
         assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
         assertEquals(403, response.getBody().status());
+    }
+
+    @Test
+    void formatoInvalidoOParametro_devuelven400() {
+        HttpMessageNotReadableException jsonError =
+                new HttpMessageNotReadableException("bad json", new MockHttpInputMessage(new byte[0]));
+        MethodArgumentTypeMismatchException paramError =
+                new MethodArgumentTypeMismatchException("INVALIDO", Enum.class, "status", null, null);
+
+        assertError(handler.handleBadRequest(jsonError, request),
+                HttpStatus.BAD_REQUEST, "Formato de solicitud o parametro invalido");
+        assertError(handler.handleBadRequest(paramError, request),
+                HttpStatus.BAD_REQUEST, "Formato de solicitud o parametro invalido");
     }
 
     @Test

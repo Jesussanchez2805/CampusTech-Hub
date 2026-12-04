@@ -28,7 +28,9 @@ public class EnrollmentController {
 
     @PostMapping("/workshops/{workshopId}/enroll")
     @PreAuthorize("hasRole('USER')")
-    @Operation(summary = "Inscribirse a un taller (solo USER)")
+    @Operation(
+            summary = "Inscribirse a un taller (solo USER)",
+            description = "Registra la inscripcion del participante autenticado validando estado PROGRAMADO, cupo disponible y no duplicidad.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Inscripcion creada"),
             @ApiResponse(responseCode = "404", description = "Taller no encontrado"),
@@ -41,7 +43,9 @@ public class EnrollmentController {
 
     @GetMapping("/enrollments/my")
     @PreAuthorize("hasRole('USER')")
-    @Operation(summary = "Historial de inscripciones del usuario autenticado")
+    @Operation(
+            summary = "Historial de inscripciones del usuario autenticado",
+            description = "Consulta todos los talleres a los que se ha inscrito el participante autenticado.")
     @ApiResponse(responseCode = "200", description = "Listado de inscripciones")
     public ResponseEntity<List<EnrollmentResponse>> myEnrollments(Authentication auth) {
         return ResponseEntity.ok(enrollmentService.getMyEnrollments(auth.getName()));
@@ -49,7 +53,9 @@ public class EnrollmentController {
 
     @DeleteMapping("/workshops/{workshopId}/enroll")
     @PreAuthorize("hasRole('USER')")
-    @Operation(summary = "Cancelar inscripcion (solo si el taller esta PROGRAMADO)")
+    @Operation(
+            summary = "Cancelar inscripcion (solo si el taller esta PROGRAMADO)",
+            description = "Elimina la inscripcion del participante y libera automaticamente el cupo mientras el taller siga PROGRAMADO.")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Inscripcion cancelada"),
             @ApiResponse(responseCode = "404", description = "Inscripcion no encontrada"),
@@ -62,7 +68,9 @@ public class EnrollmentController {
 
     @GetMapping("/workshops/{workshopId}/enrollments")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Asistentes inscritos en un taller (solo ADMIN)")
+    @Operation(
+            summary = "Asistentes inscritos en un taller (solo ADMIN)",
+            description = "Devuelve la lista de participantes inscritos en un taller para control de asistencia.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Listado de asistentes"),
             @ApiResponse(responseCode = "404", description = "Taller no encontrado")
