@@ -53,10 +53,7 @@ public class EnrollmentService {
             throw new WorkshopFullException("El taller no tiene cupos disponibles");
         }
 
-        Enrollment enrollment = new Enrollment();
-        enrollment.setUser(user);
-        enrollment.setWorkshop(workshop);
-        enrollment.setEnrolledAt(LocalDateTime.now());
+        Enrollment enrollment = new Enrollment(user, workshop);
         return toResponse(enrollmentRepository.save(enrollment));
     }
 
