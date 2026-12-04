@@ -1,5 +1,8 @@
 package com.campustech.hub.service;
 
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import com.campustech.hub.dto.EnrollmentResponse;
 import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.DuplicateEnrollmentException;
@@ -38,16 +41,17 @@ class EnrollmentServiceTest {
     @Mock private UserRepository userRepository;
     @Mock private User user;
     @Mock private Workshop workshop;
+    @Mock private EntityManager entityManager;    
 
     private EnrollmentService service;
 
     @BeforeEach
     void setUp() {
-        service = new EnrollmentService(enrollmentRepository, workshopRepository, userRepository);
+        service = new EnrollmentService(enrollmentRepository, workshopRepository, userRepository, entityManager);
     }
 
     private void stubWorkshopAndUser(WorkshopStatus status) {
-        when(workshopRepository.findById(WORKSHOP_ID)).thenReturn(Optional.of(workshop));
+        when(entityManager.find(Workshop.class, WORKSHOP_ID, LockModeType.PESSIMISTIC_WRITE)).thenReturn(workshop);
         when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));
         when(workshop.getStatus()).thenReturn(status);
     }
@@ -71,7 +75,7 @@ class EnrollmentServiceTest {
 
     @Test
     void enrollUser_tallerNoExiste_lanza404() {
-        when(workshopRepository.findById(WORKSHOP_ID)).thenReturn(Optional.empty());
+        when(entityManager.find(Workshop.class, WORKSHOP_ID, LockModeType.PESSIMISTIC_WRITE)).thenReturn(null);
 
         assertThrows(ResourceNotFoundException.class, () -> service.enrollUser(WORKSHOP_ID, EMAIL));
         verify(enrollmentRepository, never()).save(any());
@@ -81,7 +85,7 @@ class EnrollmentServiceTest {
     void enrollUser_tallerNoProgramado_lanzaBusinessRule() {
         for (WorkshopStatus status : new WorkshopStatus[]{
                 WorkshopStatus.EN_CURSO, WorkshopStatus.FINALIZADO, WorkshopStatus.CANCELADO}) {
-            reset(workshopRepository, userRepository, workshop);
+            reset(entityManager, userRepository, workshop);
             stubWorkshopAndUser(status);
             assertThrows(BusinessRuleException.class, () -> service.enrollUser(WORKSHOP_ID, EMAIL));
         }

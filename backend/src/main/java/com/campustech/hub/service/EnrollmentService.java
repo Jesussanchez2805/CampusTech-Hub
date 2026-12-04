@@ -1,5 +1,7 @@
 package com.campustech.hub.service;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import com.campustech.hub.dto.EnrollmentResponse;
 import com.campustech.hub.dto.WorkshopAttendeeResponse;
 import com.campustech.hub.exception.BusinessRuleException;
@@ -25,18 +27,24 @@ public class EnrollmentService {
     private final EnrollmentRepository enrollmentRepository;
     private final WorkshopRepository workshopRepository;
     private final UserRepository userRepository;
+    private final EntityManager entityManager;
 
     public EnrollmentService(EnrollmentRepository enrollmentRepository,
                              WorkshopRepository workshopRepository,
-                             UserRepository userRepository) {
+                             UserRepository userRepository,
+                             EntityManager entityManager) {
         this.enrollmentRepository = enrollmentRepository;
         this.workshopRepository = workshopRepository;
         this.userRepository = userRepository;
+        this.entityManager = entityManager;    
     }
 
     @Transactional
     public EnrollmentResponse enrollUser(Long workshopId, String userEmail) {
-        Workshop workshop = findWorkshop(workshopId);
+        Workshop workshop = entityManager.find(Workshop.class, workshopId, LockModeType.PESSIMISTIC_WRITE);
+        if (workshop == null) {
+            throw new ResourceNotFoundException("Taller no encontrado con id " + workshopId);
+        }
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado: " + userEmail));
 
