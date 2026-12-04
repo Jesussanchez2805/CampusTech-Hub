@@ -19,7 +19,7 @@ const App = {
       if (btn) this.show(btn.dataset.target);
     });
     Admin.init();
-    if (window.Workshops && typeof Workshops.init === 'function') Workshops.init();
+    if (typeof Workshops !== 'undefined' && typeof Workshops.init === 'function') Workshops.init();
     this.render();
   },
 
@@ -45,7 +45,7 @@ const App = {
 
     // Cada módulo carga sus datos al mostrarse
     if (id === 'admin-workshops') Admin.loadWorkshops();
-    if (window.Workshops) {
+    if (typeof Workshops !== 'undefined') {
       if (id === 'catalog' && Workshops.loadCatalog) Workshops.loadCatalog();
       if (id === 'my-enrollments' && Workshops.loadMyEnrollments) Workshops.loadMyEnrollments();
     }
