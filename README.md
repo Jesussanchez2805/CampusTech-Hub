@@ -139,3 +139,5 @@ Para repasar la arquitectura y preparar una demostración, consulta la [Guía de
 |---|---|---|
 | **Jesus Sanchez** | `dev/jesus-sanchez` | Bootstrap Gradle/PostgreSQL, entidades JPA, repositorios, `DataInitializer`, seguridad JWT (`iam-starter-kit`), módulo `Workshops`, frontend rol `USER`, pruebas de seguridad y documentación |
 | **Juan Montoya** | `dev/juan-montoya` | Esquema PostgreSQL, frontend shell (`api.js`, `auth.js`, `app.js`, `styles.css`), `GlobalExceptionHandler`, `OpenApiConfig`, módulo transaccional `Enrollments`, frontend rol `ADMIN` y pruebas unitarias |
+
+La mejora visual, los datos de demostración y la documentación de rúbrica de esta asistencia están publicados en `codex/frontend-rubrica` (commit `c06c748`), pendiente de revisión mediante Pull Request hacia `develop`.

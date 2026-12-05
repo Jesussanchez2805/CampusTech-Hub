@@ -35,6 +35,7 @@
 | 12 | 2026-12-04 | Guía de arquitectura y sustentación | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `docs/GUIA_SUSTENTACION.md`, `README.md`, `AI_USAGE.md` | Revisión estática de rutas, roles, capas, cupos y respuestas HTTP descritas frente al código existente. |
 | 13 | 2026-12-04 | Matriz de rúbrica y verificaciones pendientes | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `docs/VERIFICACION_RUBRICA.md`, `README.md`, `AI_USAGE.md` | Contraste estático de los criterios con el código fuente y cálculo de puntos/porcentajes visibles; documenta límites de ejecución y seguimiento Git. |
 | 14 | 2026-12-04 | Inicialización segura del administrador | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `backend/src/main/java/com/campustech/hub/config/DataInitializer.java`, `docs/GUIA_SUSTENTACION.md`, `docs/VERIFICACION_RUBRICA.md`, `AI_USAGE.md` | Revisión estática: si no hay ADMIN y falta `APP_ADMIN_PASSWORD`, el inicio ahora falla explícitamente en vez de dejar la aplicación sin cuenta inicial. No se ejecutó Gradle porque este entorno no dispone de Java. |
+| 15 | 2026-12-04 | Publicación de rama de cambios | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `codex/frontend-rubrica`; commit `c06c748` | `git push -u origin codex/frontend-rubrica` confirmó la rama remota. PR hacia `develop` pendiente de autorización y creación. |
 
 ---
 
