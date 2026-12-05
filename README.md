@@ -62,6 +62,7 @@ CampusTech-Hub/
    CREATE DATABASE campustech_hub;
    ```
 2. *(Opcional)* Ejecuta [database/schema.sql](database/schema.sql) si deseas crear tablas e índices manualmente antes del primer arranque; Hibernate (`spring.jpa.hibernate.ddl-auto=update`) también gestiona el esquema al iniciar.
+3. *(Opcional, recomendado para la demostración)* Después de crear las tablas, ejecuta [database/demo-workshops.sql](database/demo-workshops.sql) desde pgAdmin, DBeaver o `psql` para cargar seis talleres técnicos con fechas futuras. El script puede repetirse sin duplicar esos títulos y no crea usuarios; las cuentas de usuarios se registran desde la plataforma con una sesión ADMIN.
 
 ### 3.2. Variables de Entorno y Backend (`/backend`)
 Consulta la plantilla [backend/src/main/resources/application-example.properties](backend/src/main/resources/application-example.properties) y define las variables de entorno antes de ejecutar el servidor:
@@ -132,7 +133,10 @@ cd backend
 
 ## 5. Equipo de Desarrollo y Ramas en GitHub
 
+Para repasar la arquitectura y preparar una demostración, consulta la [Guía de sustentación](docs/GUIA_SUSTENTACION.md). El estado de los criterios y las verificaciones pendientes está en [Verificación de la rúbrica](docs/VERIFICACION_RUBRICA.md).
+
 | Integrante | Rama en GitHub | Responsabilidades Principales |
 |---|---|---|
 | **Jesus Sanchez** | `dev/jesus-sanchez` | Bootstrap Gradle/PostgreSQL, entidades JPA, repositorios, `DataInitializer`, seguridad JWT (`iam-starter-kit`), módulo `Workshops`, frontend rol `USER`, pruebas de seguridad y documentación |
 | **Juan Montoya** | `dev/juan-montoya` | Esquema PostgreSQL, frontend shell (`api.js`, `auth.js`, `app.js`, `styles.css`), `GlobalExceptionHandler`, `OpenApiConfig`, módulo transaccional `Enrollments`, frontend rol `ADMIN` y pruebas unitarias |
+| **Jose Carvajal** | `codex/frontend-rubrica` | Rediseño visual del frontend (`index.html`, `styles.css`, contador de talleres en `workshops.js`), datos demo (`database/demo-workshops.sql`), validación de arranque en `DataInitializer` y guías en `/docs` |
