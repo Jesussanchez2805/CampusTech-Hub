@@ -11,23 +11,36 @@
 
   <!-- LOGIN -->
   <main id="login-view" class="login-view">
-    <form id="login-form" class="card login-card">
-      <h1>CampusTech Hub</h1>
-      <p class="muted">Talleres y mentorías académicas</p>
-      <label>Correo
-        <input type="email" id="login-email" required autocomplete="username">
-      </label>
-      <label>Contraseña
-        <input type="password" id="login-password" required autocomplete="current-password">
-      </label>
-      <button type="submit" class="btn primary">Iniciar sesión</button>
-    </form>
+    <section class="login-story" aria-label="CampusTech Hub">
+      <div class="brand-mark"><span>CT</span> CampusTech Hub</div>
+      <div class="story-copy">
+        <p class="eyebrow">Aprende haciendo</p>
+        <h1>Ideas que se convierten en <em>habilidades.</em></h1>
+        <p>Encuentra talleres prácticos, aprende junto a mentores y lleva tus proyectos al siguiente nivel.</p>
+      </div>
+      <div class="story-foot"><span class="story-foot-mark"></span> Un espacio para aprender, compartir y crear.</div>
+    </section>
+    <div class="login-panel">
+      <form id="login-form" class="login-card">
+        <div class="brand-mark"><span>CT</span> CampusTech Hub</div>
+        <h2>Qué bueno verte</h2>
+        <p class="muted">Inicia sesión para explorar tus talleres y mentorías.</p>
+        <label for="login-email">Correo institucional
+          <input type="email" id="login-email" placeholder="tu@campus.edu" required autocomplete="username">
+        </label>
+        <label for="login-password">Contraseña
+          <input type="password" id="login-password" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn primary login-submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+        <p class="login-note">El acceso es administrado por el equipo académico.</p>
+      </form>
+    </div>
   </main>
 
   <!-- APP -->
   <div id="app-view" class="hidden">
     <header class="topbar">
-      <strong>CampusTech Hub</strong>
+      <div class="brand-mark"><span>CT</span> CampusTech Hub</div>
       <nav id="nav" class="nav"></nav>
       <div class="user-box">
         <span id="user-info"></span>
@@ -37,17 +50,27 @@
 
     <main class="container">
       <section id="section-catalog" data-section="catalog" class="hidden">
-        <h2>Catálogo de talleres</h2>
+        <div class="catalog-banner">
+          <div class="catalog-banner-copy">
+            <p class="eyebrow">Tu próximo paso comienza aquí</p>
+            <h1>Aprende algo nuevo.</h1>
+            <p>Explora experiencias prácticas creadas para impulsar tus habilidades técnicas.</p>
+          </div>
+          <div class="banner-aside"><strong id="workshop-count">—</strong><span>talleres disponibles</span></div>
+        </div>
+        <div class="section-heading">
+          <div><p class="eyebrow">Explora y participa</p><h2>Catálogo de talleres</h2><p>Encuentra el tema ideal y reserva tu cupo en unos pocos pasos.</p></div>
+        </div>
         <div id="catalog-root"></div>
       </section>
 
       <section id="section-my-enrollments" data-section="my-enrollments" class="hidden">
-        <h2>Mis inscripciones</h2>
+        <div class="section-heading"><div><p class="eyebrow">Tu recorrido</p><h2>Mis inscripciones</h2><p>Revisa tus próximos talleres y gestiona tu participación.</p></div></div>
         <div id="my-enrollments-root"></div>
       </section>
 
       <section id="section-admin-workshops" data-section="admin-workshops" class="hidden">
-        <h2>Gestión de talleres</h2>
+        <div class="section-heading"><div><p class="eyebrow">Panel de administración</p><h2>Gestión de talleres</h2><p>Publica actividades, actualiza cupos y acompaña a los participantes.</p></div></div>
         <form id="workshop-form" class="card grid-form">
           <h3 id="workshop-form-title">Nuevo taller</h3>
           <input type="hidden" id="w-id">
@@ -71,7 +94,7 @@
       </section>
 
       <section id="section-admin-users" data-section="admin-users" class="hidden">
-        <h2>Gestión de usuarios</h2>
+        <div class="section-heading"><div><p class="eyebrow">Panel de administración</p><h2>Gestión de usuarios</h2><p>Crea cuentas de acceso para estudiantes y administradores.</p></div></div>
         <form id="user-form" class="card grid-form">
           <h3>Registrar usuario</h3>
           <label>Nombre <input id="u-name" required minlength="2" maxlength="120"></label>
