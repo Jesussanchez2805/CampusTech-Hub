@@ -31,10 +31,25 @@
 | 8 | 2026-12-03 | Fase 4 - Frontend Rol USER e Integración | Jesus Sanchez | Gemini 4 Hydrogen (Antigravity) | `/frontend/js/workshops.js`, `/frontend/index.html`, `/frontend/styles.css`, `AuthController.java`, `UserController.java` | `node --check` sobre los 5 scripts JS + `.\gradlew.bat test` (28/28 tests aprobados) |
 | 9 | 2026-12-03 | Fase 4 - Frontend Rol ADMIN | Juan Montoya | Integrado desde rama `dev/juan-montoya` | `/frontend/js/admin.js`, `/frontend/index.html`, `/frontend/js/app.js` | `node --check` y verificación de compatibilidad con DTOs `WorkshopResponse` y `WorkshopAttendeeResponse` |
 | 10 | 2026-12-04 | Fase 5 - QA, Documentación y Release | Equipo (Jesus Sanchez & Juan Montoya) | Gemini 4 Hydrogen (Antigravity) | `database/schema.sql`, `SecurityAccessTest.java`, `GlobalExceptionHandler.java`, `EnrollmentController.java`, `README.md`, `AI_USAGE.md`, PRs -> `main` | `.\gradlew.bat clean build` (`BUILD SUCCESSFUL`, 33/33 tests aprobados), `node --check` en 5 scripts JS, manejo `400` en JSON/parámetros inválidos y descripción OpenAPI completa |
+| 11 | 2026-12-04 | Mejora visual del cliente y datos de demostración | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `frontend/index.html`, `frontend/styles.css`, `frontend/js/workshops.js`, `database/demo-workshops.sql`, `README.md`, `AI_USAGE.md` | Revisión estática de IDs del DOM, rutas ya consumidas por el cliente y esquema PostgreSQL; el script usa fechas relativas y evita duplicar títulos. No se ejecutó el frontend ni Gradle en esta asistencia. |
+| 12 | 2026-12-04 | Guía de arquitectura y sustentación | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `docs/GUIA_SUSTENTACION.md`, `README.md`, `AI_USAGE.md` | Revisión estática de rutas, roles, capas, cupos y respuestas HTTP descritas frente al código existente. |
+| 13 | 2026-12-04 | Matriz de rúbrica y verificaciones pendientes | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `docs/VERIFICACION_RUBRICA.md`, `README.md`, `AI_USAGE.md` | Contraste estático de los criterios con el código fuente y cálculo de puntos/porcentajes visibles; documenta límites de ejecución y seguimiento Git. |
+| 14 | 2026-12-04 | Inicialización segura del administrador | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `backend/src/main/java/com/campustech/hub/config/DataInitializer.java`, `docs/GUIA_SUSTENTACION.md`, `docs/VERIFICACION_RUBRICA.md`, `AI_USAGE.md` | Revisión estática: si no hay ADMIN y falta `APP_ADMIN_PASSWORD`, el inicio ahora falla explícitamente en vez de dejar la aplicación sin cuenta inicial. No se ejecutó Gradle porque este entorno no dispone de Java. |
+| 15 | 2026-12-04 | Publicación de rama de cambios | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `codex/frontend-rubrica`; commit `c06c748` | `git push -u origin codex/frontend-rubrica` confirmó la rama remota. PR hacia `develop` pendiente de autorización y creación. |
 
 ---
 
 ## 3. Prompts Oficiales por Fase
+
+### Asistencia de Codex — Presentación del Frontend y Datos de Demostración (2026-12-04)
+- **Solicitud:** “Ayúdame a hacer un frontend más dinámico y funcional, fácil de entender e intuitivo, sobrio pero que se vea de lujo; además toca agregar más datos a la base de datos. Analiza si el proyecto cumple con las rúbricas.”
+- **Trabajo realizado:** se actualizó la presentación HTML/CSS sin cambiar los contratos REST existentes, se añadió un contador del catálogo basado en talleres PROGRAMADOS con cupos y se creó `database/demo-workshops.sql` con seis talleres técnicos. El SQL no inserta usuarios.
+- **Validación aplicada:** inspección estática de los selectores utilizados por JavaScript, de la forma de respuesta `WorkshopResponse`, de la estructura `workshops` y de los pasos añadidos al README. La ejecución visual y las pruebas locales quedan pendientes para el equipo.
+
+### Asistencia de Codex — Guía de Sustentación (2026-12-04)
+- **Solicitud:** “Ayúdame a hacer lo que te pedí y lo que falta según las rúbricas.”
+- **Trabajo realizado:** se añadió una guía para explicar el flujo de una inscripción, las capas del backend, las entidades, los roles, los errores HTTP, los módulos del frontend y una demostración paso a paso.
+- **Validación aplicada:** contraste de cada explicación con los controladores, servicios, configuración de seguridad, DTOs y scripts del frontend del repositorio.
 
 ### Fase 0 — Planificación, División de Trabajo y Bootstrap Git
 - **Responsable:** Jesus Sanchez & Juan Montoya

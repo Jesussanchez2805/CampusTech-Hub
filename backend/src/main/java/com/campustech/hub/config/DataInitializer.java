@@ -43,8 +43,8 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
         if (adminPassword == null || adminPassword.isBlank()) {
-            log.warn("Skipping initial ADMIN creation: APP_ADMIN_PASSWORD is not set.");
-            return;
+            throw new IllegalStateException(
+                    "APP_ADMIN_PASSWORD must be set before the first startup to create the initial ADMIN user.");
         }
 
         User admin = new User(

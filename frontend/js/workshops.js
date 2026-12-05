@@ -53,6 +53,10 @@ const Workshops = {
       ]);
       this.catalog = workshops || [];
       this.enrolledWorkshopIds = new Set((enrollments || []).map(e => e.workshopId));
+      const availableCount = this.catalog.filter(w =>
+        w.status === 'PROGRAMADO' && Number(w.availableSpots ?? 0) > 0).length;
+      const count = document.getElementById('workshop-count');
+      if (count) count.textContent = String(availableCount);
       this.renderCatalog(isUser);
     } catch (_) { /* alerta ya mostrada por Api */ }
   },
