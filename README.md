@@ -133,8 +133,6 @@ cd backend
 
 ## 5. Equipo de Desarrollo y Ramas en GitHub
 
-Para repasar la arquitectura y preparar una demostración, consulta la [Guía de sustentación](docs/GUIA_SUSTENTACION.md). El estado de los criterios y las verificaciones pendientes está en [Verificación de la rúbrica](docs/VERIFICACION_RUBRICA.md).
-
 | Integrante | Rama en GitHub | Responsabilidades Principales |
 |---|---|---|
 | **Jesus Sanchez** | `dev/jesus-sanchez` | Bootstrap Gradle/PostgreSQL, entidades JPA, repositorios, `DataInitializer`, seguridad JWT (`iam-starter-kit`), módulo `Workshops`, frontend rol `USER`, pruebas de seguridad y documentación |
