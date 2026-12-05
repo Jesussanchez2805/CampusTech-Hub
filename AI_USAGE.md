@@ -7,6 +7,7 @@
 **Equipo:**
 - **Jesus Sanchez** (`dev/jesus-sanchez`)
 - **Juan Montoya** (`dev/juan-montoya`)
+- **Jose Carvajal** (`codex/frontend-rubrica`)
 
 ---
 
@@ -31,11 +32,11 @@
 | 8 | 2026-12-03 | Fase 4 - Frontend Rol USER e Integración | Jesus Sanchez | Gemini 4 Hydrogen (Antigravity) | `/frontend/js/workshops.js`, `/frontend/index.html`, `/frontend/styles.css`, `AuthController.java`, `UserController.java` | `node --check` sobre los 5 scripts JS + `.\gradlew.bat test` (28/28 tests aprobados) |
 | 9 | 2026-12-03 | Fase 4 - Frontend Rol ADMIN | Juan Montoya | Integrado desde rama `dev/juan-montoya` | `/frontend/js/admin.js`, `/frontend/index.html`, `/frontend/js/app.js` | `node --check` y verificación de compatibilidad con DTOs `WorkshopResponse` y `WorkshopAttendeeResponse` |
 | 10 | 2026-12-04 | Fase 5 - QA, Documentación y Release | Equipo (Jesus Sanchez & Juan Montoya) | Gemini 4 Hydrogen (Antigravity) | `database/schema.sql`, `SecurityAccessTest.java`, `GlobalExceptionHandler.java`, `EnrollmentController.java`, `README.md`, `AI_USAGE.md`, PRs -> `main` | `.\gradlew.bat clean build` (`BUILD SUCCESSFUL`, 33/33 tests aprobados), `node --check` en 5 scripts JS, manejo `400` en JSON/parámetros inválidos y descripción OpenAPI completa |
-| 11 | 2026-12-04 | Mejora visual del cliente y datos de demostración | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `frontend/index.html`, `frontend/styles.css`, `frontend/js/workshops.js`, `database/demo-workshops.sql`, `README.md`, `AI_USAGE.md` | Revisión estática de IDs del DOM, rutas ya consumidas por el cliente y esquema PostgreSQL; el script usa fechas relativas y evita duplicar títulos. No se ejecutó el frontend ni Gradle en esta asistencia. |
-| 12 | 2026-12-04 | Guía de arquitectura y sustentación | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `docs/GUIA_SUSTENTACION.md`, `README.md`, `AI_USAGE.md` | Revisión estática de rutas, roles, capas, cupos y respuestas HTTP descritas frente al código existente. |
-| 13 | 2026-12-04 | Matriz de rúbrica y verificaciones pendientes | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `docs/VERIFICACION_RUBRICA.md`, `README.md`, `AI_USAGE.md` | Contraste estático de los criterios con el código fuente y cálculo de puntos/porcentajes visibles; documenta límites de ejecución y seguimiento Git. |
-| 14 | 2026-12-04 | Inicialización segura del administrador | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `backend/src/main/java/com/campustech/hub/config/DataInitializer.java`, `docs/GUIA_SUSTENTACION.md`, `docs/VERIFICACION_RUBRICA.md`, `AI_USAGE.md` | Revisión estática: si no hay ADMIN y falta `APP_ADMIN_PASSWORD`, el inicio ahora falla explícitamente en vez de dejar la aplicación sin cuenta inicial. No se ejecutó Gradle porque este entorno no dispone de Java. |
-| 15 | 2026-12-04 | Publicación de rama de cambios | Jesus Sanchez (asistencia de Codex) | GPT-6 (Codex) | `codex/frontend-rubrica`; commit `c06c748` | `git push -u origin codex/frontend-rubrica` confirmó la rama remota. PR hacia `develop` pendiente de autorización y creación. |
+| 11 | 2026-12-04 | Mejora visual del cliente y datos de demostración | Jose Carvajal | GPT-6 (Codex) | `frontend/index.html`, `frontend/styles.css`, `frontend/js/workshops.js`, `database/demo-workshops.sql`, `README.md`, `AI_USAGE.md` | Revisión estática + validación tras merge en `develop`: `node --check` en los 5 scripts JS y `.\gradlew.bat clean build` (`33/33` tests aprobados) |
+| 12 | 2026-12-04 | Guía de arquitectura y sustentación | Jose Carvajal | GPT-6 (Codex) | `docs/GUIA_SUSTENTACION.md`, `README.md`, `AI_USAGE.md` | Revisión estática de rutas, roles, capas, cupos y respuestas HTTP descritas frente al código existente |
+| 13 | 2026-12-04 | Matriz de rúbrica y verificaciones pendientes | Jose Carvajal | GPT-6 (Codex) | `docs/VERIFICACION_RUBRICA.md`, `README.md`, `AI_USAGE.md` | Contraste estático de criterios frente al código fuente y documentación |
+| 14 | 2026-12-04 | Inicialización segura del administrador | Jose Carvajal | GPT-6 (Codex) | `backend/src/main/java/com/campustech/hub/config/DataInitializer.java`, `docs/GUIA_SUSTENTACION.md`, `docs/VERIFICACION_RUBRICA.md`, `AI_USAGE.md` | Validado en `.\gradlew.bat clean build` (`BUILD SUCCESSFUL`, `33/33` tests aprobados); si falta `APP_ADMIN_PASSWORD` al primer arranque, falla explícitamente |
+| 15 | 2026-12-04 | Publicación e integración de PR #11 | Jose Carvajal & Jesus Sanchez | GPT-6 (Codex) / Gemini 4 Hydrogen | `codex/frontend-rubrica` -> `develop` -> `main` | Verificados selectores DOM, `node --check` en 5 scripts JS, `.\gradlew.bat clean build` (`33/33`) y PRs fusionados |
 
 ---
 
