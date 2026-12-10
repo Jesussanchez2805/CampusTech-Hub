@@ -56,7 +56,24 @@ CampusTech-Hub/
 
 ## 3. Guía de Ejecución Paso a Paso
 
-### 3.1. Base de Datos PostgreSQL
+### 3.1. Ejecución completa con Docker
+Requisitos: Docker Engine y el plugin Docker Compose.
+
+1. Copia la plantilla de entorno y, si lo deseas, cambia las credenciales locales:
+   ```bash
+   cp .env.example .env
+   ```
+2. Desde la raíz del proyecto, construye e inicia la base de datos, la API y el frontend:
+   ```bash
+   docker compose up --build -d
+   ```
+3. Abre `http://localhost:5500`. La API está en `http://localhost:8080` y Swagger UI en `http://localhost:8080/swagger-ui.html`.
+
+La primera inicialización de PostgreSQL crea el esquema e inserta los talleres de demostración. El backend espera a que PostgreSQL esté saludable y crea el administrador inicial con `APP_ADMIN_*`. Las credenciales predeterminadas de desarrollo son `admin@campustech.edu` / `AdminPassword2026!`; reemplázalas antes de usar datos reales o exponer el servicio.
+
+Los datos de PostgreSQL persisten en el volumen `postgres_data`. Para detener los servicios conserva el volumen con `docker compose down`; `docker compose down -v` también elimina la base de datos. Los scripts de `database/` solo se ejecutan automáticamente cuando se inicializa un volumen vacío.
+
+### 3.2. Base de Datos PostgreSQL
 1. Inicia el servicio de PostgreSQL y crea la base de datos:
    ```sql
    CREATE DATABASE campustech_hub;
@@ -64,7 +81,7 @@ CampusTech-Hub/
 2. *(Opcional)* Ejecuta [database/schema.sql](database/schema.sql) si deseas crear tablas e índices manualmente antes del primer arranque; Hibernate (`spring.jpa.hibernate.ddl-auto=update`) también gestiona el esquema al iniciar.
 3. *(Opcional, recomendado para la demostración)* Después de crear las tablas, ejecuta [database/demo-workshops.sql](database/demo-workshops.sql) desde pgAdmin, DBeaver o `psql` para cargar seis talleres técnicos con fechas futuras. El script puede repetirse sin duplicar esos títulos y no crea usuarios; las cuentas de usuarios se registran desde la plataforma con una sesión ADMIN.
 
-### 3.2. Variables de Entorno y Backend (`/backend`)
+### 3.3. Variables de Entorno y Backend (`/backend`)
 Consulta la plantilla [backend/src/main/resources/application-example.properties](backend/src/main/resources/application-example.properties) y define las variables de entorno antes de ejecutar el servidor:
 
 **PowerShell (Windows):**
@@ -83,7 +100,7 @@ cd backend
 .\gradlew.bat bootRun
 ```
 
-### 3.3. Acceso Inicial de Administrador (Sin Registro Público)
+### 3.4. Acceso Inicial de Administrador (Sin Registro Público)
 No existe registro público en la plataforma. Al iniciar el backend por primera vez, `DataInitializer` crea automáticamente el usuario administrador inicial usando las variables configuradas:
 
 - **Correo:** `admin@campustech.edu` (valor por defecto de `APP_ADMIN_EMAIL`)
@@ -92,7 +109,7 @@ No existe registro público en la plataforma. Al iniciar el backend por primera 
 
 Con esta sesión podrás ingresar desde el panel web o Swagger UI y crear cuentas `USER` o `ADMIN` mediante `POST /api/users`.
 
-### 3.4. Frontend (`/frontend`)
+### 3.5. Frontend (`/frontend`)
 1. Abre la carpeta `/frontend` con **VS Code Live Server** (puerto `5500`: `http://127.0.0.1:5500` o `http://localhost:5500`), o sirve estáticos con Python:
    ```powershell
    cd frontend
@@ -100,7 +117,7 @@ Con esta sesión podrás ingresar desde el panel web o Swagger UI y crear cuenta
    ```
 2. Abre `http://127.0.0.1:5500` en el navegador e inicia sesión.
 
-### 3.5. Pruebas Automatizadas del Backend
+### 3.6. Pruebas Automatizadas del Backend
 ```powershell
 cd backend
 .\gradlew.bat clean build
